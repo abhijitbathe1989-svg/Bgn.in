@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://abhijitbathe1989-svg.github.io/Bgn.in/sitemap.xml
