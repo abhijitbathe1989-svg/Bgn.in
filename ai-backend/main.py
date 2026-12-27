@@ -1,5 +1,6 @@
 """BGN local AI and editorial API. Local-only until separately security-reviewed."""
 import os, secrets, time, sqlite3
+from contextlib import contextmanager
 from pathlib import Path
 from collections import defaultdict, deque
 from typing import Literal
@@ -42,14 +43,19 @@ class SaveDraft(BaseModel):
     body:str=Field(min_length=30,max_length=20000)
     sources:list[str]=Field(default_factory=list,max_length=10)
 
-def db():
+@contextmanager
+def database():
     Path(DB_PATH).parent.mkdir(parents=True,exist_ok=True)
     con=sqlite3.connect(DB_PATH)
-    con.execute("PRAGMA journal_mode=WAL")
-    con.execute("PRAGMA foreign_keys=ON")
-    con.execute("CREATE TABLE IF NOT EXISTS drafts(id INTEGER PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL, summary TEXT NOT NULL, body TEXT NOT NULL, sources TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'draft', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
-    con.execute("CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY, action TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
-    return con
+    try:
+        con.execute("PRAGMA journal_mode=WAL")
+        con.execute("PRAGMA foreign_keys=ON")
+        con.execute("CREATE TABLE IF NOT EXISTS drafts(id INTEGER PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL, summary TEXT NOT NULL, body TEXT NOT NULL, sources TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'draft', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+        con.execute("CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY, action TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+        yield con
+        con.commit()
+    finally:
+        con.close()
 def limit(request:Request,key:str,max_count:int=10):
     now=time.monotonic(); q=_buckets[key]
     while q and now-q[0]>60:q.popleft()
@@ -71,7 +77,8 @@ async def headers(request:Request,call_next):
     return response
 @app.on_event("startup")
 def startup():
-    if init_configured():db().close()
+    if init_configured():
+        with database(): pass
 @app.get("/health")
 async def health():return {"status":"ok","mode":"local-only"}
 @app.get("/admin",response_class=HTMLResponse)
@@ -83,7 +90,7 @@ async def login(payload:LoginRequest,request:Request):
     if not init_configured():raise HTTPException(503,"Admin password hash and session secret must be configured.")
     if not _passwords.verify(payload.password,ADMIN_HASH):raise HTTPException(401,"Invalid login.")
     request.session.clear();request.session["admin"]=True;request.session["csrf"]=secrets.token_urlsafe(32)
-    with db() as con:con.execute("INSERT INTO audit(action) VALUES('admin_login')")
+    with database() as con:con.execute("INSERT INTO audit(action) VALUES('admin_login')")
     return {"ok":True,"csrf":request.session["csrf"]}
 @app.post("/admin/logout")
 async def logout(request:Request,x_csrf_token:str|None=Header(default=None)):
