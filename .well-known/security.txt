@@ -1,0 +1,3 @@
+Contact: https://github.com/abhijitbathe1989-svg/Bgn.in/security/advisories/new
+Preferred-Languages: mr, en
+Policy: https://github.com/abhijitbathe1989-svg/Bgn.in/blob/main/SECURITY.md
