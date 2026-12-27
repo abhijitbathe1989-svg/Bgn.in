@@ -52,6 +52,7 @@ def database():
         con.execute("PRAGMA foreign_keys=ON")
         con.execute("CREATE TABLE IF NOT EXISTS drafts(id INTEGER PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL, summary TEXT NOT NULL, body TEXT NOT NULL, sources TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'draft', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
         con.execute("CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY, action TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+        con.execute("CREATE TABLE IF NOT EXISTS leads(id INTEGER PRIMARY KEY, company TEXT NOT NULL, industry TEXT NOT NULL, city TEXT NOT NULL, service TEXT NOT NULL, budget TEXT NOT NULL, contact_name TEXT NOT NULL, email TEXT, phone TEXT, consent INTEGER NOT NULL CHECK(consent=1), status TEXT NOT NULL DEFAULT 'new', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
         yield con
         con.commit()
     finally:
@@ -95,7 +96,7 @@ async def login(payload:LoginRequest,request:Request):
 @app.post("/admin/logout")
 async def logout(request:Request,x_csrf_token:str|None=Header(default=None)):
     admin(request);csrf_check(request,x_csrf_token)
-    with db() as con:con.execute("INSERT INTO audit(action) VALUES('admin_logout')")
+    with database() as con:con.execute("INSERT INTO audit(action) VALUES('admin_logout')")
     request.session.clear()
     return {"ok":True}
 @app.get("/admin/session")
@@ -112,7 +113,7 @@ async def save_draft(payload:SaveDraft,request:Request,x_csrf_token:str|None=Hea
         if u.scheme!="https" or not u.netloc:raise HTTPException(422,"Every source must be an HTTPS URL.")
         safe_sources.append(value)
     import json
-    with db() as con:
+    with database() as con:
         cur=con.execute("INSERT INTO drafts(title,category,summary,body,sources) VALUES(?,?,?,?,?)",(payload.title,payload.category,payload.summary,payload.body,json.dumps(safe_sources)))
         draft_id=cur.lastrowid
         con.execute("INSERT INTO audit(action) VALUES('draft_saved')")
@@ -121,9 +122,59 @@ async def save_draft(payload:SaveDraft,request:Request,x_csrf_token:str|None=Hea
 async def list_drafts(request:Request):
     admin(request)
     import json
-    with db() as con:
+    with database() as con:
         rows=con.execute("SELECT id,title,category,status,created_at FROM drafts ORDER BY id DESC LIMIT 100").fetchall()
     return {"drafts":[{"id":x[0],"title":x[1],"category":x[2],"status":x[3],"created_at":x[4]} for x in rows]}
+
+class LeadIntake(BaseModel):
+    model_config=ConfigDict(extra="forbid",str_strip_whitespace=True)
+    company:str=Field(min_length=2,max_length=120)
+    industry:str=Field(min_length=2,max_length=60)
+    city:str=Field(min_length=2,max_length=80)
+    service:str=Field(min_length=2,max_length=120)
+    budget:Literal["under_10k","10k_25k","25k_50k","50k_100k","over_100k"]
+    contact_name:str=Field(min_length=2,max_length=100)
+    email:str|None=Field(default=None,max_length=254)
+    phone:str|None=Field(default=None,max_length=20)
+    consent:Literal[True]
+
+class LeadStatusUpdate(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    status:Literal["new","contacted","proposal_sent","follow_up","won","closed"]
+
+@app.post("/v1/leads")
+async def create_lead(payload:LeadIntake,request:Request):
+    # Local prototype only; do not connect a public site before production security review.
+    limit(request,"lead:"+(request.client.host if request.client else "local"),5)
+    if payload.email and ("@" not in payload.email or len(payload.email.split("@")[-1])<3):
+        raise HTTPException(422,"Enter a valid email address.")
+    if payload.phone and not payload.phone.replace("+","").replace("-","").replace(" ","").isdigit():
+        raise HTTPException(422,"Enter a valid phone number.")
+    if not payload.email and not payload.phone:
+        raise HTTPException(422,"Provide one contact method.")
+    with database() as con:
+        cur=con.execute("INSERT INTO leads(company,industry,city,service,budget,contact_name,email,phone,consent) VALUES(?,?,?,?,?,?,?,?,1)",
+          (payload.company,payload.industry,payload.city,payload.service,payload.budget,payload.contact_name,payload.email,payload.phone))
+        con.execute("INSERT INTO audit(action) VALUES('lead_created')")
+    return {"id":cur.lastrowid,"status":"received"}
+
+@app.get("/admin/leads")
+async def list_leads(request:Request):
+    admin(request)
+    with database() as con:
+        rows=con.execute("SELECT id,company,industry,city,service,budget,contact_name,email,phone,status,created_at FROM leads ORDER BY id DESC LIMIT 200").fetchall()
+    keys=("id","company","industry","city","service","budget","contact_name","email","phone","status","created_at")
+    return {"leads":[dict(zip(keys,row)) for row in rows]}
+
+@app.patch("/admin/leads/{lead_id}")
+async def update_lead(lead_id:int,payload:LeadStatusUpdate,request:Request,x_csrf_token:str|None=Header(default=None)):
+    admin(request);csrf_check(request,x_csrf_token)
+    with database() as con:
+        cur=con.execute("UPDATE leads SET status=? WHERE id=?",(payload.status,lead_id))
+        if cur.rowcount==0: raise HTTPException(404,"Lead not found.")
+        con.execute("INSERT INTO audit(action) VALUES('lead_status_updated')")
+    return {"id":lead_id,"status":payload.status}
+
 @app.post("/v1/draft",dependencies=[])
 async def ai_draft(payload:DraftRequest,request:Request,authorization:str|None=Header(default=None)):
     limit(request,"ai:"+ (request.client.host if request.client else "local"),10)
