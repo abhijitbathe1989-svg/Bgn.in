@@ -64,8 +64,10 @@ def init_configured():
     return len(SESSION_SECRET)>=32 and len(ADMIN_HASH)>20
 @app.middleware("http")
 async def headers(request:Request,call_next):
+    request.state.csp_nonce=secrets.token_urlsafe(18)
     response=await call_next(request)
-    response.headers.update({"X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"no-referrer","Cache-Control":"no-store","Content-Security-Policy":"default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'","Permissions-Policy":"camera=(), microphone=(), geolocation=()"})
+    policy=f"default-src 'self'; script-src 'nonce-{request.state.csp_nonce}'; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'"
+    response.headers.update({"X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"no-referrer","Cache-Control":"no-store","Content-Security-Policy":policy,"Permissions-Policy":"camera=(), microphone=(), geolocation=()"})
     return response
 @app.on_event("startup")
 def startup():
@@ -73,8 +75,8 @@ def startup():
 @app.get("/health")
 async def health():return {"status":"ok","mode":"local-only"}
 @app.get("/admin",response_class=HTMLResponse)
-async def admin_page():
-    return HTMLResponse(ADMIN_HTML)
+async def admin_page(request:Request):
+    return HTMLResponse(ADMIN_HTML.replace("__CSP_NONCE__", request.state.csp_nonce))
 @app.post("/admin/login")
 async def login(payload:LoginRequest,request:Request):
     limit(request,"login:"+ (request.client.host if request.client else "local"),5)
@@ -131,7 +133,7 @@ async def ai_draft(payload:DraftRequest,request:Request,authorization:str|None=H
     if not isinstance(result,str) or not result.strip():raise HTTPException(502,"Local model returned no usable draft.")
     return {"status":"draft_for_editor_review","task":payload.task,"draft":result.strip()}
 
-ADMIN_HTML="""<!doctype html><html lang="mr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BGN सुरक्षित संपादकीय डेस्क</title><style>body{font:16px system-ui;max-width:760px;margin:4rem auto;padding:1rem;background:#101216;color:#eee}input,textarea,button{font:inherit;padding:.7rem;margin:.35rem 0;width:100%;box-sizing:border-box}button{cursor:pointer;background:#e5c052;border:0}section{border:1px solid #444;padding:1rem;margin:1rem 0}small{color:#bbb}li{margin:.6rem 0}</style><h1>BGN सुरक्षित संपादकीय डेस्क</h1><p>स्थानिक सर्व्हरवरील संपादकीय लॉगिन. हे पेज सार्वजनिक वेबसाइटवर उपलब्ध नाही.</p><section id="login"><h2>Admin Login</h2><input id="password" type="password" autocomplete="current-password" minlength="12" placeholder="Admin password"><button onclick="login()">Login</button></section><section id="desk" hidden><button onclick="logout()">Logout</button><h2>नवीन मसुदा</h2><input id="title" placeholder="शीर्षक"><input id="category" placeholder="विभाग"><input id="summary" placeholder="सारांश"><textarea id="body" rows="8" placeholder="बातमीचा मजकूर"></textarea><textarea id="sources" placeholder="प्रत्येक ओळीत HTTPS स्रोत URL"></textarea><button onclick="save()">मसुदा सुरक्षित जतन करा</button><h2>जतन केलेले मसुदे</h2><ul id="drafts"></ul></section><p id="status" role="status"></p><script>
+ADMIN_HTML="""<!doctype html><html lang="mr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BGN सुरक्षित संपादकीय डेस्क</title><style>body{font:16px system-ui;max-width:760px;margin:4rem auto;padding:1rem;background:#101216;color:#eee}input,textarea,button{font:inherit;padding:.7rem;margin:.35rem 0;width:100%;box-sizing:border-box}button{cursor:pointer;background:#e5c052;border:0}section{border:1px solid #444;padding:1rem;margin:1rem 0}small{color:#bbb}li{margin:.6rem 0}</style><h1>BGN सुरक्षित संपादकीय डेस्क</h1><p>स्थानिक सर्व्हरवरील संपादकीय लॉगिन. हे पेज सार्वजनिक वेबसाइटवर उपलब्ध नाही.</p><section id="login"><h2>Admin Login</h2><input id="password" type="password" autocomplete="current-password" minlength="12" placeholder="Admin password"><button onclick="login()">Login</button></section><section id="desk" hidden><button onclick="logout()">Logout</button><h2>नवीन मसुदा</h2><input id="title" placeholder="शीर्षक"><input id="category" placeholder="विभाग"><input id="summary" placeholder="सारांश"><textarea id="body" rows="8" placeholder="बातमीचा मजकूर"></textarea><textarea id="sources" placeholder="प्रत्येक ओळीत HTTPS स्रोत URL"></textarea><button onclick="save()">मसुदा सुरक्षित जतन करा</button><h2>जतन केलेले मसुदे</h2><ul id="drafts"></ul></section><p id="status" role="status"></p><script nonce="__CSP_NONCE__">
 let csrf='';const $=id=>document.getElementById(id);async function call(url,method='GET',data){const h={'Content-Type':'application/json'};if(csrf)h['X-CSRF-Token']=csrf;const r=await fetch(url,{method,headers:h,credentials:'same-origin',body:data?JSON.stringify(data):undefined});const j=await r.json();if(!r.ok)throw Error(j.detail||'Request failed');return j}
 async function login(){try{const j=await call('/admin/login','POST',{password:$('password').value});csrf=j.csrf;$('login').hidden=true;$('desk').hidden=false;$('password').value='';await refresh();$('status').textContent='Login यशस्वी.'}catch(e){$('status').textContent=e.message}}
 async function logout(){try{await call('/admin/logout','POST');csrf='';$('login').hidden=false;$('desk').hidden=true;$('status').textContent='Logout झाले.'}catch(e){$('status').textContent=e.message}}
