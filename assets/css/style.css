@@ -11,3 +11,43 @@
 .news-masthead{background:#111418;border-bottom:1px solid #34373b;padding:34px 0}.news-masthead .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px}.news-masthead h1{font:800 clamp(36px,5vw,64px)/1.1 Manrope,'Hind Vadodara',sans-serif;margin:8px 0;color:#f4f1e9}.news-masthead h1 em{font-style:normal;color:var(--gold)}.news-masthead p{margin:0;color:#aaa;font-size:15px}.masthead-date{display:grid;text-align:right;gap:4px;color:#aaa;font-size:12px}.masthead-date strong{color:var(--gold);font-size:16px}.news-grid-large{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.news-grid-large .news-card{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:100%;border-radius:2px}.news-grid-large .news-photo{height:240px;object-fit:cover}.news-grid-large .news-visual{height:240px;min-height:240px}.news-grid-large .news-meta{padding:14px 16px 0;margin:0}.news-grid-large .news-card h3{font-size:23px;line-height:1.4;margin:8px 16px}.news-grid-large .news-card p{font-size:14px;line-height:1.75;margin:0 16px 18px}.news-grid-large .news-credit{color:#8e8e89;font-size:10px;line-height:1.5;padding:0 16px 15px;margin-top:auto;overflow-wrap:anywhere}.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.filter-chip{border:1px solid #45484d;background:#171a1e;color:#ddd;padding:9px 16px;border-radius:30px;cursor:pointer;font:600 13px 'Hind Vadodara',sans-serif}.filter-chip.active,.filter-chip:hover{background:var(--gold);color:#111;border-color:var(--gold)}.news-section{padding-top:38px}.news-grid-large .news-card[hidden]{display:none}
 @media(max-width:900px){.news-grid-large{grid-template-columns:repeat(2,minmax(0,1fr))}.news-grid-large .news-photo,.news-grid-large .news-visual{height:210px;min-height:210px}}
 @media(max-width:600px){.news-masthead{padding:25px 0}.news-masthead .wrap{align-items:start}.news-masthead h1{font-size:37px}.news-masthead p{font-size:13px}.masthead-date strong{font-size:12px}.news-grid-large{grid-template-columns:1fr;gap:15px}.news-grid-large .news-photo,.news-grid-large .news-visual{height:225px;min-height:225px}.news-grid-large .news-card h3{font-size:20px}.news-grid-large .news-card p{font-size:13px}.filter-row{gap:6px}.filter-chip{padding:8px 12px;font-size:12px}}
+
+
+/* Large-screen editorial layout: wider canvas, bigger photography and cards */
+@media(min-width:1100px){
+  .wrap{width:min(1600px,calc(100% - 80px))}
+  .news-masthead{padding:54px 0}
+  .news-masthead h1{font-size:clamp(58px,6vw,82px)}
+  .news-masthead p{font-size:18px}
+  .news-section{padding-top:58px;padding-bottom:82px}
+  .section-head{margin-bottom:32px}
+  .section-head h2{font-size:48px}
+  .news-grid-large{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+  .news-grid-large .news-photo,.news-grid-large .news-visual{height:360px;min-height:360px}
+  .news-grid-large .news-meta{padding:18px 22px 0;font-size:13px}
+  .news-grid-large .news-card h3{font-size:30px;line-height:1.42;margin:10px 22px}
+  .news-grid-large .news-card p{font-size:17px;line-height:1.85;margin:0 22px 22px}
+  .news-grid-large .news-credit{font-size:12px;padding:0 22px 20px}
+  .filter-row{gap:12px;margin-bottom:28px}
+  .filter-chip{font-size:15px;padding:12px 22px}
+  .head{min-height:108px}
+  .brand b{width:76px;height:76px;font-size:30px}
+  .brand span{font-size:20px}
+  .brand small{font-size:13px}
+  nav a{font-size:16px;padding:18px 22px}
+}
+@media(min-width:601px) and (max-width:1099px){
+  .wrap{width:calc(100% - 48px)}
+  .news-grid-large{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .news-grid-large .news-photo,.news-grid-large .news-visual{height:290px;min-height:290px}
+  .news-grid-large .news-card h3{font-size:25px}
+  .news-grid-large .news-card p{font-size:15px}
+}
+@media(max-width:600px){
+  .news-masthead{padding:32px 0}
+  .news-masthead h1{font-size:42px}
+  .news-grid-large .news-photo,.news-grid-large .news-visual{height:260px;min-height:260px}
+  .news-grid-large .news-card h3{font-size:23px}
+  .news-grid-large .news-card p{font-size:14px;line-height:1.8}
+  .news-card{margin-bottom:3px}
+}
