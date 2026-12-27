@@ -80,3 +80,42 @@
 .bgn-reveal-delay-1{transition-delay:.08s}.bgn-reveal-delay-2{transition-delay:.16s}.bgn-reveal-delay-3{transition-delay:.24s}
 @media(max-width:680px){.hero{animation-duration:32s}.bgn-reveal{transform:translateY(14px)}}
 @media(prefers-reduced-motion:reduce){.hero{animation:none!important}.bgn-reveal{opacity:1!important;transform:none!important;transition:none!important}.ad-banner-placeholder:before{animation:none!important}}
+
+
+/* Site-wide motion layer: gentle floating, ambient backgrounds and pointer depth */
+@keyframes bgn-card-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes bgn-section-light{0%,100%{background-position:0% 0%,100% 100%}50%{background-position:100% 40%,0% 60%}}
+@keyframes bgn-icon-bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -5px;rotate:2deg}}
+@keyframes bgn-line-sweep{0%{background-position:180% 0}100%{background-position:-80% 0}}
+.topline{background-image:linear-gradient(105deg,#05070a 35%,#101b26 50%,#05070a 65%);background-size:220% 100%;animation:bgn-line-sweep 18s linear infinite}
+.brand b{animation:bgn-icon-bob 6s ease-in-out infinite}
+.hero-art .hero-foot{animation:bgn-float 7s ease-in-out infinite}
+.ticker{background-image:radial-gradient(ellipse at 15% 50%,#70d4e50b,transparent 42%),radial-gradient(ellipse at 85% 50%,#f3c94b0b,transparent 42%);background-size:180% 180%;animation:bgn-section-light 22s ease-in-out infinite}
+.coverage,.business-section,.ad-space-section{background-size:180% 180%;animation:bgn-section-light 30s ease-in-out infinite}
+.news-card{animation:bgn-glow 8s ease-in-out infinite,bgn-card-float 9s ease-in-out infinite}
+.news-card:nth-child(3n){animation-delay:-2.5s,-3s}
+.news-card:nth-child(3n+1){animation-delay:-5s,-6s}
+.business-card{animation:bgn-card-float 8s ease-in-out infinite,bgn-glow 9s ease-in-out infinite}
+.business-card:nth-child(4n+2){animation-delay:-2s,-2.5s}
+.business-card:nth-child(4n+3){animation-delay:-4s,-5s}
+.business-card:nth-child(4n){animation-delay:-6s,-7s}
+.coverage-grid a{animation:bgn-card-float 8.5s ease-in-out infinite}
+.coverage-grid a:nth-child(even){animation-delay:-4s}
+.service-row>div{animation:bgn-card-float 9s ease-in-out infinite}
+.service-row>div:nth-child(even){animation-delay:-4.5s}
+.business-icon,.ad-availability,.feed-badge{animation:bgn-icon-bob 6.5s ease-in-out infinite}
+.ad-banner-placeholder{animation:bgn-glow 7s ease-in-out infinite}
+.campaign-strip{animation:bgn-card-float 10s ease-in-out infinite}
+.bgn-tilt{transform-style:preserve-3d;transition:transform .22s ease,box-shadow .3s ease}
+.bgn-tilt:hover{transform:perspective(950px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(-5px)}
+@media(max-width:680px){
+ .news-card,.business-card,.coverage-grid a,.service-row>div,.campaign-strip{animation-duration:11s}
+ .brand b{animation-duration:9s}
+}
+@media(prefers-reduced-motion:reduce){
+ .topline,.ticker,.coverage,.business-section,.ad-space-section,.brand b,.hero-foot,
+ .news-card,.business-card,.coverage-grid a,.service-row>div,.business-icon,
+ .ad-availability,.feed-badge,.ad-banner-placeholder,.campaign-strip{animation:none!important}
+ .bgn-tilt{transition:none!important}
+ .bgn-tilt:hover{transform:none!important}
+}
