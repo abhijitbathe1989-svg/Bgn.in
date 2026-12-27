@@ -12,3 +12,37 @@ document.querySelectorAll('[data-nav-filter],[data-coverage-filter]').forEach(li
 function element(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
 async function loadBGNNews(){const grid=document.getElementById('newsGrid');if(!grid)return;try{const response=await fetch('news.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('feed unavailable');const data=await response.json();const stories=Array.isArray(data.stories)?data.stories:[];grid.replaceChildren();stories.filter(s=>s&&s.slug&&s.headline&&s.image_url).forEach(story=>{const card=element('a','news-card');card.href='article.html?slug='+encodeURIComponent(story.slug);card.dataset.regionType=regionType(story);const img=element('img','news-photo');img.src=story.image_url;img.alt=story.image_alt||story.headline;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>{img.alt='छायाचित्र सध्या उपलब्ध नाही';img.classList.add('image-unavailable');},{once:true});const meta=element('div','news-meta');meta.append(element('span','',story.region_mr||story.category_mr||'BGN'),element('time','',story.published_at_mr||''));const h=element('h3','',story.headline);const p=element('p','',story.summary_mr||'');const credit=element('div','news-credit',story.image_attribution||'छायाचित्र श्रेय लेखात दिलेले आहे.');card.append(img,meta,h,p,credit);grid.append(card);});allCards=[...grid.querySelectorAll('.news-card')];const updated=document.getElementById('feedUpdated');if(updated&&data.updated_at){const date=new Date(data.updated_at);if(!Number.isNaN(date.getTime()))updated.textContent=new Intl.DateTimeFormat('mr-IN',{dateStyle:'medium'}).format(date);}filterCards();if(!allCards.length)grid.textContent='सध्या प्रदर्शित करण्यासाठी फोटोसह बातम्या उपलब्ध नाहीत.';}catch(error){console.warn('BGN feed load error',error);grid.textContent='बातम्यांचा फीड सध्या लोड होत नाही. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.';}}
 loadBGNNews();
+
+/* Progressive scroll reveal: content remains visible when motion APIs are unavailable. */
+(function initBgnVisualEffects(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!('IntersectionObserver' in window))return;
+  const revealTargets=[
+    '.section-head','.coverage-head','.coverage-grid a','.about',
+    '.business-section .section-head','.business-card','.campaign-strip',
+    '.service-row > div','.ad-space-heading','.ad-banner-placeholder'
+  ];
+  const reveal=document.querySelectorAll(revealTargets.join(','));
+  reveal.forEach((node,index)=>{
+    node.classList.add('bgn-reveal');
+    if(index%4)node.classList.add('bgn-reveal-delay-'+(index%4));
+  });
+  const observer=new IntersectionObserver((entries,obs)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('is-visible');obs.unobserve(entry.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -35px 0px'});
+  reveal.forEach(node=>observer.observe(node));
+  // News cards are rendered asynchronously after the news feed arrives.
+  const grid=document.getElementById('newsGrid');
+  if(grid){
+    const watch=new MutationObserver(()=>{
+      grid.querySelectorAll('.news-card:not(.bgn-reveal)').forEach((node,index)=>{
+        node.classList.add('bgn-reveal');
+        if(index%4)node.classList.add('bgn-reveal-delay-'+(index%4));
+        observer.observe(node);
+      });
+    });
+    watch.observe(grid,{childList:true});
+  }
+})();
