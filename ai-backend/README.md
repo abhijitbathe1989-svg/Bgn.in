@@ -64,3 +64,12 @@ Place the resulting hash in `BGN_ADMIN_PASSWORD_HASH` and the random secret in `
 The session cookie is HttpOnly and SameSite=Strict, with CSRF token validation on state-changing requests. The cookie Secure flag is configurable. It is false only for loopback HTTP development; for any HTTPS deployment set `BGN_COOKIE_SECURE=true`. Never deploy this app publicly without TLS and a separate production security review.
 
 Back up the `data` folder while the service is stopped, or use a SQLite-aware backup process. Restrict Windows folder permissions to your user account. This is a local prototype, not a multi-user production CMS. No publish endpoint exists.
+
+
+## 6. Local lead intake prototype
+
+The local API accepts consent-required business inquiries at `POST /v1/leads`. It stores company, industry, city, requested service, budget band, contact name, one contact method, consent flag, status, and timestamp in the local SQLite database. Admins can view up to 200 recent leads at `GET /admin/leads` and update pipeline status with `PATCH /admin/leads/{id}` after login and CSRF validation.
+
+Allowed budget values: `under_10k`, `10k_25k`, `25k_50k`, `50k_100k`, `over_100k`. Consent must be explicitly true, and at least one contact method is required.
+
+**Important:** This is still a local prototype. The public GitHub Pages site is not connected to it. Do not submit real customer data until a public privacy notice, retention/deletion process, TLS, production-grade abuse protection, secure hosting, managed authentication, backups, and a security review are in place. The example CORS origin is restricted to the local admin origin.
