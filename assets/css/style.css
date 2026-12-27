@@ -54,3 +54,16 @@
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important}
  .news-card:hover,.business-card:hover,.coverage-grid a:hover,.filter-chip:hover,.hero-cta:hover{transform:none!important}
 }
+
+/* BGN UPI payment section */
+.payment-section{padding:76px 0;background:radial-gradient(ellipse at 75% 35%,#183044 0,transparent 45%),#0d151e;border-block:1px solid #2b3947}
+.payment-inner{display:grid;grid-template-columns:1fr minmax(280px,420px);gap:42px;align-items:center}
+.payment-copy h2{font-size:clamp(34px,4vw,52px);margin:12px 0;color:var(--ink)}
+.payment-copy>p{color:#b7c3cf;font-size:17px;line-height:1.7}
+.payment-recipient{font-weight:800;color:#f3c94b!important;margin-bottom:2px}
+.payment-upi{font-family:Manrope, sans-serif;font-size:14px!important;overflow-wrap:anywhere}
+.payment-warning{max-width:720px;padding:14px 16px;border-left:3px solid var(--gold);background:#1a2632;color:#d0d8df!important;font-size:14px!important}
+.payment-qr-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px;background:#fff;color:#111;border-radius:14px;box-shadow:0 18px 50px #0005;text-align:center}
+.payment-qr-card img{display:block;width:min(100%,320px);height:auto;image-rendering:pixelated}
+.payment-qr-card strong{font-size:17px}.payment-qr-card small{font-size:12px;color:#4b5560}
+@media(max-width:680px){.payment-section{padding:48px 0}.payment-inner{grid-template-columns:1fr;gap:24px}.payment-copy h2{font-size:34px}.payment-copy>p{font-size:15px}.payment-qr-card{padding:18px}}
