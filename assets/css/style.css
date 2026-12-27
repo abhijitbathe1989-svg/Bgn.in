@@ -4,3 +4,53 @@
 
 /* Professional business network refinement */
 .business-section{position:relative;isolation:isolate;overflow:hidden}.business-section:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(#53677a18 1px,transparent 1px),linear-gradient(90deg,#53677a18 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#000 25%,#000 80%,transparent)}.business-section .section-head{align-items:center}.business-kicker{display:inline-block;margin-top:13px;color:#8fa2b3;font:700 10px Manrope,sans-serif;letter-spacing:.22em}.business-card{position:relative;min-height:205px;padding:24px;overflow:hidden}.business-card:after{content:"";position:absolute;width:100px;height:100px;border:1px solid #e9c34b25;border-radius:50%;right:-35px;bottom:-45px;transition:transform .25s}.business-card:hover:after{transform:scale(1.45)}.business-icon{width:43px;height:43px;display:grid;place-items:center;margin-bottom:18px;border:1px solid #8d783e;background:#272b2a;color:var(--gold);border-radius:8px;font:800 12px Manrope,sans-serif;letter-spacing:.04em}.business-card strong{max-width:250px}.business-card small{max-width:290px}.service-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:22px;background:#344352;border:1px solid #344352;border-radius:9px;overflow:hidden}.service-row>div{min-height:135px;padding:19px;background:#111a24;display:flex;flex-direction:column;align-items:flex-start}.service-number{color:var(--gold);font:800 11px Manrope,sans-serif;letter-spacing:.14em}.service-row strong{font-size:17px;margin-top:8px}.service-row small{font-size:12px;color:#9eacb9;margin-top:4px;line-height:1.5}.campaign-strip{border-radius:12px;box-shadow:0 18px 55px #0003}.campaign-strip h3{letter-spacing:-.02em}.business-note{max-width:1150px;border-left:2px solid #806c37;padding-left:13px}@media(max-width:1000px){.service-row{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.business-card{min-height:170px;padding:15px}.business-icon{width:35px;height:35px;font-size:10px;margin-bottom:12px}.service-row>div{min-height:120px;padding:13px}.service-row strong{font-size:14px}.service-row small{font-size:10px}.business-kicker{font-size:8px;letter-spacing:.15em}}
+
+
+/* BGN floating-water motion system: restrained, responsive and accessible */
+:root{--motion-ease:cubic-bezier(.22,.68,0,1.02)}
+@keyframes bgn-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes bgn-drift{0%,100%{transform:rotate(-28deg) translate3d(0,0,0)}50%{transform:rotate(-25deg) translate3d(7px,-8px,0)}}
+@keyframes bgn-ripple{0%{transform:scale(.82);opacity:.55}75%,100%{transform:scale(1.18);opacity:0}}
+@keyframes bgn-glide{0%{background-position:180% 0}100%{background-position:-80% 0}}
+@keyframes bgn-glow{0%,100%{box-shadow:0 10px 35px #0002,0 0 0 1px #e9c34b08}50%{box-shadow:0 18px 44px #0004,0 0 24px #70d4e51b}}
+.hero-art .orbit-one{animation:bgn-drift 13s ease-in-out infinite}
+.hero-art .orbit-two{animation:bgn-float 9s ease-in-out infinite}
+.hero-art:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #70d4e53d;border-radius:50%;animation:bgn-ripple 5.5s ease-out infinite;pointer-events:none}
+.hero-monogram{animation:bgn-float 6s ease-in-out infinite}
+.ticker-inner{position:relative}
+.ticker-inner span{animation:bgn-float 5s ease-in-out infinite}
+.ticker-inner span:nth-of-type(2){animation-delay:-1.2s}
+.ticker-inner span:nth-of-type(3){animation-delay:-2.4s}
+.news-card{position:relative;isolation:isolate;animation:bgn-glow 8s ease-in-out infinite}
+.news-card:nth-child(2n){animation-delay:-4s}
+.news-card:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(112deg,transparent 20%,#ffffff0b 42%,#ffffff16 50%,#ffffff08 58%,transparent 78%);background-size:220% 100%;background-position:180% 0;animation:bgn-glide 10s ease-in-out infinite;opacity:.45}
+.news-card:hover{animation-play-state:paused;transform:translateY(-6px) scale(1.006)}
+.news-card .news-photo{transition:transform .65s var(--motion-ease),filter .65s ease}
+.news-card:hover .news-photo{transform:scale(1.035);filter:saturate(1.08)}
+.business-card{animation:bgn-float 7s ease-in-out infinite;will-change:translate}
+.business-card:nth-child(4n+2){animation-delay:-1.6s}
+.business-card:nth-child(4n+3){animation-delay:-3.2s}
+.business-card:nth-child(4n){animation-delay:-4.8s}
+.business-card:hover{animation-play-state:paused;transform:translateY(-7px) scale(1.015);box-shadow:0 18px 40px #0005,0 0 24px #f3c94b14}
+.business-card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 15%,#70d4e512 45%,#f3c94b16 55%,transparent 85%);background-size:220% 100%;transition:opacity .3s}
+.business-card:hover:before{opacity:1;animation:bgn-glide 2.2s ease-in-out infinite}
+.campaign-strip{position:relative;overflow:hidden}
+.campaign-strip:after{content:"";position:absolute;top:-80%;left:-35%;width:35%;height:260%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff0c,transparent);animation:bgn-glide 11s ease-in-out infinite;pointer-events:none}
+.coverage-grid a{position:relative;overflow:hidden}
+.coverage-grid a:after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transform-origin:center;transition:transform .35s}
+.coverage-grid a:hover:after{transform:scaleX(1)}
+.filter-chip,.hero-cta,.campaign-disabled{transition:transform .25s var(--motion-ease),box-shadow .25s ease,background-color .25s ease}
+.filter-chip:hover,.hero-cta:hover{transform:translateY(-2px);box-shadow:0 8px 22px #f3c94b22}
+.feed-badge i{animation:bgn-glow 2.8s ease-in-out infinite}
+@media(max-width:680px){
+ .hero-art:after{width:180px;height:180px}
+ .hero-monogram{animation-duration:8s}
+ .business-card{animation-duration:9s}
+ .news-card{animation:none}
+ .news-card:after{animation:none}
+ .campaign-strip:after{animation-duration:16s}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important}
+ .news-card:hover,.business-card:hover,.coverage-grid a:hover,.filter-chip:hover,.hero-cta:hover{transform:none!important}
+}
