@@ -55,15 +55,6 @@
  .news-card:hover,.business-card:hover,.coverage-grid a:hover,.filter-chip:hover,.hero-cta:hover{transform:none!important}
 }
 
-/* BGN UPI payment section */
-.payment-section{padding:76px 0;background:radial-gradient(ellipse at 75% 35%,#183044 0,transparent 45%),#0d151e;border-block:1px solid #2b3947}
-.payment-inner{display:grid;grid-template-columns:1fr minmax(280px,420px);gap:42px;align-items:center}
-.payment-copy h2{font-size:clamp(34px,4vw,52px);margin:12px 0;color:var(--ink)}
-.payment-copy>p{color:#b7c3cf;font-size:17px;line-height:1.7}
-.payment-recipient{font-weight:800;color:#f3c94b!important;margin-bottom:2px}
-.payment-upi{font-family:Manrope, sans-serif;font-size:14px!important;overflow-wrap:anywhere}
-.payment-warning{max-width:720px;padding:14px 16px;border-left:3px solid var(--gold);background:#1a2632;color:#d0d8df!important;font-size:14px!important}
-.payment-qr-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px;background:#fff;color:#111;border-radius:14px;box-shadow:0 18px 50px #0005;text-align:center}
-.payment-qr-card img{display:block;width:min(100%,320px);height:auto;image-rendering:pixelated}
-.payment-qr-card strong{font-size:17px}.payment-qr-card small{font-size:12px;color:#4b5560}
-@media(max-width:680px){.payment-section{padding:48px 0}.payment-inner{grid-template-columns:1fr;gap:24px}.payment-copy h2{font-size:34px}.payment-copy>p{font-size:15px}.payment-qr-card{padding:18px}}
+/* BGN advertising inventory placement */
+.ad-space-section{padding:76px 0;background:radial-gradient(ellipse at 78% 30%,#183044 0,transparent 48%),#0d151e;border-block:1px solid #2b3947}.ad-space-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:25px}.ad-space-heading h2{font-size:clamp(32px,4vw,48px);line-height:1.2;margin:10px 0}.ad-space-heading p{color:#b7c3cf;font-size:16px;margin:0}.ad-availability{padding:9px 14px;border:1px solid #5a512d;border-radius:30px;color:var(--gold);font:800 10px Manrope,sans-serif;letter-spacing:.14em;white-space:nowrap}.ad-banner-placeholder{min-height:250px;padding:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;border:1px dashed #9b8548;border-radius:12px;background:linear-gradient(120deg,#172535,#101923);box-shadow:inset 0 0 55px #70d4e509}.ad-label{color:var(--gold);font:800 10px Manrope,sans-serif;letter-spacing:.2em}.ad-banner-placeholder strong{font-size:clamp(24px,3vw,36px)}.ad-banner-placeholder p{margin:0;color:#aebbc7}.ad-banner-placeholder a{margin-top:8px;padding:11px 18px;border-radius:6px;background:var(--gold);color:#10151a;font-weight:800}.ad-banner-placeholder a span{margin-left:8px}.ad-space-note{margin:14px 0 0;color:#82919f;font-size:12px}@media(max-width:680px){.ad-space-section{padding:48px 0}.ad-space-heading{align-items:flex-start;flex-direction:column;gap:12px}.ad-space-heading h2{font-size:32px}.ad-space-heading p{font-size:14px}.ad-banner-placeholder{min-height:210px;padding:20px}.ad-banner-placeholder strong{font-size:23px}.ad-banner-placeholder p{font-size:13px}}
+
