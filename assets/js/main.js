@@ -46,3 +46,31 @@ loadBGNNews();
     watch.observe(grid,{childList:true});
   }
 })();
+
+
+/* Pointer-responsive depth on cards; disabled on touch and reduced-motion devices. */
+(function initBgnCardDepth(){
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if(reduced||!finePointer)return;
+  const selector='.news-card,.business-card,.coverage-grid a,.service-row > div,.ad-banner-placeholder';
+  function attach(root){
+    root.querySelectorAll(selector+':not(.bgn-tilt)').forEach(card=>{
+      card.classList.add('bgn-tilt');
+      card.addEventListener('pointermove',event=>{
+        const rect=card.getBoundingClientRect();
+        const x=(event.clientX-rect.left)/rect.width-.5;
+        const y=(event.clientY-rect.top)/rect.height-.5;
+        card.style.setProperty('--tilt-x',(x*4).toFixed(2)+'deg');
+        card.style.setProperty('--tilt-y',(y*-4).toFixed(2)+'deg');
+      });
+      card.addEventListener('pointerleave',()=>{
+        card.style.setProperty('--tilt-x','0deg');
+        card.style.setProperty('--tilt-y','0deg');
+      });
+    });
+  }
+  attach(document);
+  const grid=document.getElementById('newsGrid');
+  if(grid)new MutationObserver(()=>attach(grid)).observe(grid,{childList:true,subtree:true});
+})();
