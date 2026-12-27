@@ -46,3 +46,21 @@ Invoke-RestMethod -Uri http://127.0.0.1:8000/v1/draft -Method Post -Headers $hea
 - No auto-publishing, payment processing, or customer database is implemented.
 
 GitHub Pages serves static files only and cannot run this Python backend. A separate hosting decision and security review are required before connecting it to the public site.
+
+
+## 5. Local admin login and private drafts
+
+The API now includes a local-only admin interface at `http://127.0.0.1:8000/admin`. It stores drafts in a local SQLite database and records basic login/logout/draft-save audit events.
+
+Generate an Argon2 password hash and a separate session secret:
+
+```powershell
+python -c "from pwdlib import PasswordHash; print(PasswordHash.recommended().hash('YOUR-LONG-UNIQUE-PASSWORD'))"
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Place the resulting hash in `BGN_ADMIN_PASSWORD_HASH` and the random secret in `BGN_SESSION_SECRET` in your private `.env`. Do not store the plaintext admin password in source control. Restart Uvicorn after configuration.
+
+The session cookie is HttpOnly and SameSite=Strict, with CSRF token validation on state-changing requests. The cookie Secure flag is configurable. It is false only for loopback HTTP development; for any HTTPS deployment set `BGN_COOKIE_SECURE=true`. Never deploy this app publicly without TLS and a separate production security review.
+
+Back up the `data` folder while the service is stopped, or use a SQLite-aware backup process. Restrict Windows folder permissions to your user account. This is a local prototype, not a multi-user production CMS. No publish endpoint exists.
