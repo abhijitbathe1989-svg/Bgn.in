@@ -1,22 +1,42 @@
 <!doctype html>
-<html lang="mr"><head>
+<html lang="mr">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909"><meta name="description" content="BGN भारत ग्लोबल न्यूज नेटवर्क — जिल्हा, महाराष्ट्र, भारत आणि जगातील बातम्या.">
+<meta name="theme-color" content="#090b10">
+<meta name="description" content="BGN भारत ग्लोबल न्यूज नेटवर्क — बुलढाणा, महाराष्ट्र, भारत आणि जगातील ताज्या बातम्या, फोटो आणि पडताळलेली माहिती.">
 <meta property="og:title" content="BGN | भारत ग्लोबल न्यूज नेटवर्क"><meta property="og:description" content="जिल्हा ते जागतिक बातम्या — फोटोसह."><meta property="og:type" content="website">
-<title>BGN | भारत ग्लोबल न्यूज नेटवर्क — बातम्या</title>
+<title>BGN | भारत ग्लोबल न्यूज नेटवर्क — ताज्या बातम्या</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css"></head><body>
-<div class="topline"><div class="wrap"><span>भारत ग्लोबल न्यूज नेटवर्क</span><span id="today">आजच्या बातम्या</span></div></div>
-<header><div class="wrap head">
-<a class="brand" href="#मुख्य" aria-label="BGN मुख्यपृष्ठ"><b>BGN</b><span>भारत ग्लोबल<small>न्यूज नेटवर्क</small></span></a>
-<div class="head-tools"><form class="search" id="siteSearch" role="search"><input id="searchInput" type="search" placeholder="बातमी शोधा..." aria-label="बातमी शोधा"><button aria-label="शोधा" type="submit">⌕</button></form><button id="menuToggle" aria-label="विभाग उघडा" aria-controls="mainNav" aria-expanded="false">☰</button></div>
-</div><nav class="wrap" id="mainNav" aria-label="बातम्यांचे विभाग"><a class="active" href="#मुख्य">सर्व बातम्या</a><a href="#जिल्हा">जिल्हा</a><a href="#महाराष्ट्र">महाराष्ट्र</a><a href="#भारत">भारत</a><a href="#जग">जग</a></nav></header>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#मुख्य">मुख्य बातम्यांकडे जा</a>
+<div class="topline"><div class="wrap top-inner"><span>भारत ग्लोबल न्यूज नेटवर्क</span><span id="today">आजच्या बातम्या</span><span class="live-label"><i></i> डिजिटल न्यूज डेस्क</span></div></div>
+<header class="site-header">
+ <div class="wrap head">
+  <a class="brand" href="#मुख्य" aria-label="BGN मुख्यपृष्ठ"><b>BGN</b><span>भारत ग्लोबल<small>न्यूज नेटवर्क</small></span></a>
+  <div class="head-tools"><form class="search" id="siteSearch" role="search"><input id="searchInput" type="search" placeholder="बातमी, ठिकाण किंवा विषय शोधा…" aria-label="बातमी शोधा"><button aria-label="शोधा" type="submit">⌕</button></form><button id="menuToggle" aria-label="विभाग उघडा" aria-controls="mainNav" aria-expanded="false">☰</button></div>
+ </div>
+ <nav class="wrap" id="mainNav" aria-label="बातम्यांचे विभाग"><a class="active" href="#ताज्या">सर्व बातम्या</a><a href="#ताज्या" data-nav-filter="district">जिल्हा</a><a href="#ताज्या" data-nav-filter="maharashtra">महाराष्ट्र</a><a href="#ताज्या" data-nav-filter="india">भारत</a><a href="#ताज्या" data-nav-filter="world">जग</a><a href="#माहिती">BGN विषयी</a></nav>
+</header>
 <main id="मुख्य">
-<section class="news-masthead"><div class="wrap"><div><span class="eyebrow">BGN NEWS DESK</span><h1>बातम्या <em>फोटोसह</em></h1><p>जिल्हा • महाराष्ट्र • भारत • जग</p></div><div class="masthead-date"><span>अपडेट</span><strong id="feedUpdated">२७ डिसेंबर २०२६</strong></div></div></section>
-<section class="news-section wrap" id="ताज्या"><div class="section-head"><div><span class="eyebrow">सर्व प्रदेशांतील अपडेट</span><h2>ताज्या बातम्या</h2></div><span class="region-note" id="storyCount">बातम्या लोड होत आहेत…</span></div>
-<div class="filter-row" aria-label="बातम्या फिल्टर"><button type="button" class="filter-chip active" data-filter="all">सर्व</button><button type="button" class="filter-chip" data-filter="district">जिल्हा</button><button type="button" class="filter-chip" data-filter="maharashtra">महाराष्ट्र</button><button type="button" class="filter-chip" data-filter="india">भारत</button><button type="button" class="filter-chip" data-filter="world">जग</button></div>
-<p id="searchStatus" class="search-status" aria-live="polite"></p><div class="news-grid news-grid-large" id="newsGrid" aria-live="polite"></div></section>
+ <section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><span class="eyebrow">YOUR TRUSTED MARATHI NEWS DESK</span><h1>बातम्या <em>वेगवान.</em><br>माहिती <em>विश्वसनीय.</em></h1><p>नांदुरा आणि बुलढाण्यापासून महाराष्ट्र, भारत आणि जगापर्यंत — महत्त्वाच्या घडामोडी एका ठिकाणी.</p><a class="hero-cta" href="#ताज्या">ताज्या बातम्या वाचा <span>↘</span></a></div><div class="hero-art" aria-label="BGN न्यूज नेटवर्क"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-monogram">BGN<span>NEWS NETWORK</span></div><div class="hero-foot">जिल्हा • महाराष्ट्र • भारत • जग</div></div></div></section>
+ <section class="ticker"><div class="wrap ticker-inner"><b>BGN अपडेट</b><span>स्थानिक ते जागतिक बातम्या</span><span>फोटो आणि स्रोतांसह माहिती</span><span>मराठी न्यूज डेस्क</span></div></section>
+ <section class="news-section wrap" id="ताज्या">
+  <div class="section-head"><div><span class="eyebrow">LATEST • VERIFIED SOURCES</span><h2>ताज्या बातम्या</h2><p>महत्त्वाच्या घडामोडींचे अपडेट — फोटो आणि स्रोतांसह.</p></div><div class="feed-badge"><i></i><span id="storyCount">बातम्या लोड होत आहेत…</span></div></div>
+  <div class="filter-row" aria-label="बातम्या फिल्टर"><button type="button" class="filter-chip active" data-filter="all">सर्व बातम्या</button><button type="button" class="filter-chip" data-filter="district">जिल्हा</button><button type="button" class="filter-chip" data-filter="maharashtra">महाराष्ट्र</button><button type="button" class="filter-chip" data-filter="india">भारत</button><button type="button" class="filter-chip" data-filter="world">जग</button></div>
+  <p id="searchStatus" class="search-status" aria-live="polite"></p>
+  <div class="news-grid" id="newsGrid" aria-live="polite"><div class="loading-card">बातम्या लोड होत आहेत…</div></div>
+ </section>
+ <section class="coverage" id="माहिती"><div class="wrap"><div class="coverage-head"><span class="eyebrow">BGN COVERAGE</span><h2>तुमच्या जगातील प्रत्येक महत्त्वाची घडामोड</h2><p>स्थानिक प्रश्नांपासून राष्ट्रीय निर्णयांपर्यंत आणि जागतिक घडामोडींपर्यंत.</p></div><div class="coverage-grid">
+  <a href="#ताज्या" data-coverage-filter="district"><span>01 / LOCAL</span><strong>जिल्हा बातम्या</strong><small>बुलढाणा • नांदुरा • विदर्भ</small><b>वाचा ↗</b></a>
+  <a href="#ताज्या" data-coverage-filter="maharashtra"><span>02 / STATE</span><strong>महाराष्ट्र</strong><small>राज्यभरातील घडामोडी</small><b>वाचा ↗</b></a>
+  <a href="#ताज्या" data-coverage-filter="india"><span>03 / NATIONAL</span><strong>भारत</strong><small>राष्ट्रीय बातम्या आणि धोरणे</small><b>वाचा ↗</b></a>
+  <a href="#ताज्या" data-coverage-filter="world"><span>04 / WORLD</span><strong>जग</strong><small>आंतरराष्ट्रीय घडामोडी</small><b>वाचा ↗</b></a>
+ </div></div></section>
+ <section class="about wrap"><div><span class="eyebrow">ABOUT BGN</span><h2>माहितीचा स्पष्ट आणि विश्वासार्ह स्रोत.</h2></div><p>BGN — भारत ग्लोबल न्यूज नेटवर्क हे मराठी बातमी व्यासपीठ आहे. बातम्यांसोबत उपलब्ध स्रोत, फोटो श्रेय आणि प्रतिनिधिक छायाचित्रांची माहिती देण्यावर आमचा भर आहे. महत्त्वाच्या दाव्यांची पडताळणी करूनच माहिती प्रकाशित करण्याचे आमचे धोरण आहे.</p></section>
 </main>
-<footer><div class="wrap footer-bottom"><span>© <span id="year"></span> BGN — भारत ग्लोबल न्यूज नेटवर्क</span><span>फोटो श्रेय आणि बातमीचे स्रोत प्रत्येक बातमीत</span></div></footer>
-<script src="assets/js/main.js"></script></body></html>
+<footer><div class="wrap footer-main"><a class="brand" href="#मुख्य"><b>BGN</b><span>भारत ग्लोबल<small>न्यूज नेटवर्क</small></span></a><p>जिल्हा ते जागतिक बातम्या — मराठीत.</p><a href="#मुख्य">वर जा ↑</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> BGN — भारत ग्लोबल न्यूज नेटवर्क</span><span>बातम्यांचे स्रोत आणि फोटो श्रेय संबंधित लेखात दिलेले आहेत.</span></div></footer>
+<script src="assets/js/main.js" defer></script>
+</body></html>
