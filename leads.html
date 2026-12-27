@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>BGN | AI Lead Management Preview</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08111d;--panel:#101e2d;--line:#23374b;--muted:#9bb0c4;--gold:#e5bd69;--cyan:#62d5df;--white:#f4f7fb}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#173047 0,transparent 34%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif}
+    a{color:var(--cyan)}.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:20px}
+    .brand{font-weight:800;letter-spacing:.12em;color:var(--gold)}h1{font-size:clamp(26px,4vw,38px);margin:8px 0 4px}.muted{color:var(--muted)}.pill{border:1px solid #8d7138;color:var(--gold);padding:6px 11px;border-radius:99px;font-size:12px}
+    .notice{margin:20px 0;padding:13px 16px;border:1px solid #7b6536;background:#2b2416;border-radius:12px;color:#f1dcae}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}.card{background:linear-gradient(145deg,#142638,#0e1a28);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.metric{font-size:28px;font-weight:750;margin-top:8px}.metric.gold{color:var(--gold)}.metric.cyan{color:var(--cyan)}
+    .panel{background:#0d1926;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h2{font-size:19px;margin:0 0 12px}
+    input,select{background:#091421;color:var(--white);border:1px solid #30475e;border-radius:9px;padding:10px 12px;font:inherit;min-width:0}input{width:min(100%,300px)}
+    .tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+    .status{display:inline-block;padding:4px 9px;border-radius:99px;background:#173342;color:#8fe4e8;font-size:12px}.status.warm{background:#352b18;color:#f2d18c}.status.done{background:#1b3327;color:#9be0b0}
+    .barrow{display:grid;grid-template-columns:150px 1fr 42px;gap:12px;align-items:center;margin:13px 0}.bar{height:9px;border-radius:9px;background:#203447;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));border-radius:9px}
+    .foot{font-size:12px;color:var(--muted);margin-top:24px}.empty{padding:24px;text-align:center;color:var(--muted)}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.wrap{padding:20px 14px 44px}.grid{gap:9px}.card{padding:13px}.metric{font-size:23px}.barrow{grid-template-columns:100px 1fr 30px;gap:7px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><div><div class="brand">BHARAT GLOBAL NEWS NETWORK</div><h1>AI Lead Management</h1><div class="muted">व्यवसाय चौकशी, विक्री संधी आणि फॉलो-अप व्यवस्थापन</div></div><span class="pill">DEMO PREVIEW · SAMPLE DATA</span></header>
+    <div class="notice"><strong>महत्त्वाची सूचना:</strong> हे फक्त UI डेमो आहे. खालील सर्व नोंदी काल्पनिक नमुना डेटा आहेत. हा dashboard कोणतीही ग्राहक माहिती गोळा, पाठवू किंवा साठवू शकत नाही. वास्तविक वापरासाठी सुरक्षित backend, login, consent आणि privacy controls आवश्यक आहेत.</div>
+    <section class="grid" aria-label="Lead metrics">
+      <article class="card"><div class="muted">एकूण चौकश्या</div><div class="metric">128</div><div class="muted">नमुना आकडा</div></article>
+      <article class="card"><div class="muted">नवीन चौकश्या</div><div class="metric cyan">24</div><div class="muted">प्राथमिक तपासणी बाकी</div></article>
+      <article class="card"><div class="muted">फॉलो-अप बाकी</div><div class="metric gold">17</div><div class="muted">नमुना आकडा</div></article>
+      <article class="card"><div class="muted">संभाव्य उत्पन्न</div><div class="metric">₹4.8L</div><div class="muted">अंदाज; प्रत्यक्ष महसूल नाही</div></article>
+    </section>
+    <section class="panel">
+      <div class="panelhead"><h2>चौकशी Pipeline</h2><span class="muted">काल्पनिक वितरण</span></div>
+      <div class="barrow"><span>नवीन</span><div class="bar"><span style="width:72%"></span></div><b>24</b></div>
+      <div class="barrow"><span>संपर्क केला</span><div class="bar"><span style="width:55%"></span></div><b>38</b></div>
+      <div class="barrow"><span>प्रस्ताव पाठवला</span><div class="bar"><span style="width:38%"></span></div><b>21</b></div>
+      <div class="barrow"><span>जिंकले</span><div class="bar"><span style="width:22%"></span></div><b>12</b></div>
+    </section>
+    <section class="panel">
+      <div class="panelhead"><h2>व्यवसाय चौकशी — नमुना नोंदी</h2><input id="search" type="search" placeholder="कंपनी / उद्योग / शहर शोधा" aria-label="चौकशी शोधा"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 16px"><select id="statusFilter" aria-label="स्थितीनुसार फिल्टर"><option value="">सर्व स्थिती</option><option>नवीन</option><option>संपर्क केला</option><option>प्रस्ताव पाठवला</option><option>फॉलो-अप</option></select><select id="industryFilter" aria-label="उद्योगानुसार फिल्टर"><option value="">सर्व उद्योग</option><option>रिटेल</option><option>शिक्षण</option><option>आरोग्य</option><option>उत्पादन</option></select></div>
+      <div class="tablewrap"><table><thead><tr><th>व्यवसाय</th><th>उद्योग</th><th>शहर</th><th>सेवा</th><th>बजेट</th><th>स्थिती</th></tr></thead><tbody id="leads"></tbody></table></div>
+      <div class="foot">या demo मध्ये संपर्क क्रमांक, ईमेल किंवा इतर वैयक्तिक माहिती नाही.</div>
+    </section>
+    <section class="panel"><h2>पुढील विकास टप्पे</h2><ul class="muted"><li>भूमिका-आधारित सुरक्षित Admin Login</li><li>Consent सह lead intake API आणि SQLite/PostgreSQL storage</li><li>Follow-up reminders, activity history आणि audit log</li><li>वास्तविक payment verification शिवाय महसूल नोंद निश्चित करू नये</li></ul></section>
+    <footer class="foot">BGN · Internal dashboard concept · Static preview only</footer>
+  </main>
+  <script>
+    const rows=[
+      {company:"सह्याद्री रिटेल",industry:"रिटेल",city:"नांदेड",service:"डिजिटल जाहिरात",budget:"₹25k–₹50k",status:"नवीन"},
+      {company:"ज्ञानदीप अकॅडमी",industry:"शिक्षण",city:"लातूर",service:"कॅम्पेन पॅकेज",budget:"₹50k–₹1L",status:"संपर्क केला"},
+      {company:"आरोग्यम क्लिनिक",industry:"आरोग्य",city:"छत्रपती संभाजीनगर",service:"सोशल मीडिया",budget:"₹10k–₹25k",status:"प्रस्ताव पाठवला"},
+      {company:"प्रगती इंडस्ट्रीज",industry:"उत्पादन",city:"पुणे",service:"ब्रँड प्रमोशन",budget:"₹1L+",status:"फॉलो-अप"},
+      {company:"नवभारत स्टोअर्स",industry:"रिटेल",city:"परभणी",service:"स्थानिक जाहिरात",budget:"₹10k–₹25k",status:"नवीन"}
+    ];
+    const body=document.getElementById("leads"),search=document.getElementById("search"),status=document.getElementById("statusFilter"),industry=document.getElementById("industryFilter");
+    function render(){const q=search.value.trim().toLocaleLowerCase();const data=rows.filter(r=>(!q||Object.values(r).join(" ").toLocaleLowerCase().includes(q))&&(!status.value||r.status===status.value)&&(!industry.value||r.industry===industry.value));body.innerHTML=data.length?data.map(r=>'<tr><td>'+r.company+'</td><td>'+r.industry+'</td><td>'+r.city+'</td><td>'+r.service+'</td><td>'+r.budget+'</td><td><span class="status '+(r.status==="फॉलो-अप"?"warm":r.status==="प्रस्ताव पाठवला"?"done":"")+'">'+r.status+'</span></td></tr>').join(""):'<tr><td colspan="6" class="empty">जुळणाऱ्या नोंदी आढळल्या नाहीत.</td></tr>'}
+    [search,status,industry].forEach(el=>el.addEventListener("input",render));render();
+  </script>
+</body>
+</html>
