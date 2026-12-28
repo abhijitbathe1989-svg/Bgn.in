@@ -119,3 +119,27 @@
  .bgn-tilt{transition:none!important}
  .bgn-tilt:hover{transform:none!important}
 }
+
+
+/* Connected newsroom controls and responsive navigation polish */
+.news-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.refresh-feed{border:1px solid #566575;background:#172330;color:var(--gold);border-radius:30px;padding:9px 15px;font-weight:700;font-size:13px;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.refresh-feed:hover{transform:translateY(-2px);border-color:var(--gold);background:#202f3d}
+.refresh-feed:disabled{opacity:.65;cursor:wait;transform:none}
+.reading-progress{position:fixed;z-index:60;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--gold),var(--cyan));transform:scaleX(0);transform-origin:left center;pointer-events:none;box-shadow:0 0 12px #70d4e566}
+.quick-actions{position:fixed;z-index:45;right:18px;bottom:20px;display:flex;align-items:center;gap:7px;padding:7px;border:1px solid #455564;background:#0b121bdc;backdrop-filter:blur(14px);border-radius:40px;box-shadow:0 12px 35px #0008}
+.quick-actions a,.quick-actions button{border:0;border-radius:30px;padding:9px 13px;background:#1a2733;color:#eaf0f5;font-size:12px;font-weight:700;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.quick-actions a:hover,.quick-actions button:hover{background:var(--gold);color:#111820;transform:translateY(-2px)}
+.quick-actions button{width:35px;height:35px;padding:0;font-size:20px;background:var(--gold);color:#111820;opacity:0;pointer-events:none;transform:translateY(8px)}
+.quick-actions button.is-visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+#mainNav a.active{color:var(--gold);background:#1a2632}
+.news-card[hidden]{display:none!important}
+.news-card:focus-visible,.filter-chip:focus-visible,.refresh-feed:focus-visible,.quick-actions a:focus-visible,.quick-actions button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:680px){
+ .news-tools{justify-content:flex-start}
+ .refresh-feed{padding:8px 12px;font-size:12px}
+ .quick-actions{right:8px;bottom:10px;gap:4px;padding:5px}
+ .quick-actions a{padding:8px 10px;font-size:10px}
+ .quick-actions button{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){.quick-actions a,.quick-actions button,.refresh-feed{transition:none!important}.reading-progress{display:none}}
