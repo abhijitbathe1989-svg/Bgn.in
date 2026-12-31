@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b10">
-<meta name="description" content="लॅपटॉपवर Python, Ollama आणि स्थानिक AI मॉडेल्स सुरू करण्यासाठी BGN ची मराठी मार्गदर्शिका.">
-<meta property="og:title" content="लॅपटॉपवर AI सेटअप | BGN">
+<meta name="description" content="लॅपटॉपवर Python, Ollama आणि स्थानिक AI मॉडेल्स सुरू करण्यासाठी AI News ची मराठी मार्गदर्शिका.">
+<meta property="og:title" content="लॅपटॉपवर AI सेटअप | AI News">
 <meta property="og:description" content="Python, Ollama आणि VS Code — मराठीत स्टेप-बाय-स्टेप मार्गदर्शक.">
-<title>लॅपटॉपवर AI सेटअप: Python आणि Ollama | BGN</title>
+<title>लॅपटॉपवर AI सेटअप: Python आणि Ollama | AI News</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -16,10 +16,10 @@
 </style>
 </head>
 <body>
-<div class="topline"><div class="wrap top-inner"><span>भारत ग्लोबल न्यूज नेटवर्क</span><span>BGN टेक्नॉलॉजी डेस्क</span><span class="live-label"><i></i> मराठी मार्गदर्शिका</span></div></div>
-<header class="site-header"><div class="wrap head"><a class="brand" href="index.html"><b>BGN</b><span>भारत ग्लोबल<small>न्यूज नेटवर्क</small></span></a><div class="head-tools"><a class="ai-btn" href="index.html">मुख्यपृष्ठ</a></div></div><nav class="wrap"><a href="index.html">सर्व बातम्या</a><a class="active" href="ai-tech.html">AI व टेक्नॉलॉजी</a><a href="#ollama">Ollama</a><a href="#python">Python</a><a href="#models">AI मॉडेल्स</a></nav></header>
+<div class="topline"><div class="wrap top-inner"><span>AI News</span><span>AI News टेक्नॉलॉजी डेस्क</span><span class="live-label"><i></i> मराठी मार्गदर्शिका</span></div></div>
+<header class="site-header"><div class="wrap head"><a class="brand" href="index.html"><b>AI News</b><span>AI News<small>मराठी न्यूज</small></span></a><div class="head-tools"><a class="ai-btn" href="index.html">मुख्यपृष्ठ</a></div></div><nav class="wrap"><a href="index.html">सर्व बातम्या</a><a class="active" href="ai-tech.html">AI व टेक्नॉलॉजी</a><a href="#ollama">Ollama</a><a href="#python">Python</a><a href="#models">AI मॉडेल्स</a></nav></header>
 <main>
-<section class="ai-hero"><div class="wrap"><span class="eyebrow">BGN • AI & TECHNOLOGY • BEGINNER GUIDE</span><h1>तुमच्या लॅपटॉपवर<br><span style="color:#f3c94b">स्वतःचे AI सेटअप</span> करा.</h1><p>Python, Ollama आणि VS Code वापरून स्थानिक AI मॉडेल चालवण्याची सोपी मराठी मार्गदर्शिका. बहुतेक कमांड Windows साठी आहेत; macOS आणि Linux साठी अधिकृत डाउनलोड पेज वापरा.</p><a class="ai-btn" href="#start">सेटअप सुरू करा ↓</a></div></section>
+<section class="ai-hero"><div class="wrap"><span class="eyebrow">AI News • AI & TECHNOLOGY • BEGINNER GUIDE</span><h1>तुमच्या लॅपटॉपवर<br><span style="color:#f3c94b">स्वतःचे AI सेटअप</span> करा.</h1><p>Python, Ollama आणि VS Code वापरून स्थानिक AI मॉडेल चालवण्याची सोपी मराठी मार्गदर्शिका. बहुतेक कमांड Windows साठी आहेत; macOS आणि Linux साठी अधिकृत डाउनलोड पेज वापरा.</p><a class="ai-btn" href="#start">सेटअप सुरू करा ↓</a></div></section>
 <div class="wrap ai-layout"><article class="ai-content">
 <section id="start"><h2>१. सुरुवातीला काय आवश्यक?</h2><ul><li>Windows 10/11, macOS किंवा आधुनिक Linux असलेला लॅपटॉप.</li><li>किमान 8 GB RAM वर छोटे मॉडेल तपासता येईल; 16 GB किंवा अधिक RAM अधिक सोयीची. मोठ्या मॉडेल्सना अधिक RAM/VRAM आणि स्टोरेज लागते.</li><li>किमान 10–20 GB मोकळी जागा ठेवणे उपयोगी; मॉडेलनुसार अधिक जागा लागू शकते.</li><li>इंटरनेट कनेक्शन, प्रशासक परवानगी आणि अपडेटेड ऑपरेटिंग सिस्टम.</li></ul><div class="ai-callout">टीप: GPU नसलेल्या लॅपटॉपवरही काही छोटे मॉडेल CPU वर चालू शकतात; प्रतिसादाचा वेग कमी असू शकतो. मॉडेल डाउनलोड करण्यापूर्वी त्याचा आकार तपासा.</div></section>
 <section id="python"><h2>२. Python इन्स्टॉल करा</h2><p>Python च्या अधिकृत वेबसाइटवरून सध्याची stable आवृत्ती डाउनलोड करा.</p><a class="ai-btn" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python डाउनलोड</a>
@@ -27,7 +27,7 @@
 python -m pip --version</code></pre>
 <h3>macOS / Linux</h3><p>python.org किंवा तुमच्या OS च्या अधिकृत पॅकेज मॅनेजरमधून Python 3 इन्स्टॉल करा. टर्मिनलमध्ये तपासा:</p><pre><code>python3 --version
 python3 -m pip --version</code></pre>
-<h3>पहिला Python प्रोग्राम</h3><p><code>hello.py</code> नावाची फाइल तयार करून हे लिहा:</p><pre><code>print("नमस्कार! BGN AI सेटअप तयार आहे.")</code></pre><p>फाइलच्या फोल्डरमध्ये टर्मिनल उघडून चालवा:</p><pre><code>python hello.py
+<h3>पहिला Python प्रोग्राम</h3><p><code>hello.py</code> नावाची फाइल तयार करून हे लिहा:</p><pre><code>print("नमस्कार! AI News AI सेटअप तयार आहे.")</code></pre><p>फाइलच्या फोल्डरमध्ये टर्मिनल उघडून चालवा:</p><pre><code>python hello.py
 # macOS / Linux वर:
 python3 hello.py</code></pre></section>
 <section id="editor"><h2>३. VS Code इन्स्टॉल करा</h2><p>कोड लिहिण्यासाठी Visual Studio Code वापरू शकता. इन्स्टॉल केल्यानंतर Python extension जोडा.</p><a class="ai-btn" href="https://code.visualstudio.com/Download" target="_blank" rel="noopener">VS Code डाउनलोड</a><p>VS Code मध्ये तुमचा प्रोजेक्ट फोल्डर उघडा, <code>hello.py</code> तयार करा आणि वरच्या Python interpreter मधून इन्स्टॉल केलेली Python आवृत्ती निवडा.</p></section>
@@ -48,8 +48,8 @@ response = ollama.chat(
 print(response["message"]["content"])</code></pre><p>चालवा:</p><pre><code>python ask_ai.py</code></pre><p>macOS/Linux वर आवश्यक असल्यास <code>python3</code> वापरा. मॉडेलचे नाव तुम्ही डाउनलोड केलेल्या मॉडेलशी जुळले पाहिजे.</p></section>
 <section id="safety"><h2>७. सुरक्षितता आणि समस्या निवारण</h2><ul><li>Python आणि Ollama फक्त त्यांच्या अधिकृत वेबसाइटवरून डाउनलोड करा.</li><li>अनोळखी स्क्रिप्ट किंवा कमांड प्रशासक अधिकाराने चालवू नका.</li><li>स्थानिक AI ला इंटरनेटवरील सर्व माहिती आपोआप मिळते असे नाही; मॉडेलचे ज्ञान मर्यादित/जुने असू शकते.</li><li>गोपनीय किंवा संवेदनशील माहिती मॉडेलला देण्यापूर्वी तुमची स्थानिक गोपनीयता आणि लॉगिंग सेटिंग्ज समजून घ्या.</li><li>मेमरी कमी पडल्यास लहान मॉडेल निवडा, इतर अॅप्स बंद करा किंवा अधिक RAM असलेली मशीन वापरा.</li></ul></section>
 <section id="next"><h2>८. पुढे काय शिकावे?</h2><ul><li>Python basics: variables, loops, functions आणि files.</li><li>Ollama API आणि स्थानिक AI चॅट अॅप.</li><li>Git आणि GitHub वापरून कोडचा बॅकअप.</li><li>डेटा गोपनीयता, मॉडेल परवाने आणि जबाबदार AI वापर.</li></ul><p>ही सुरुवातीची मार्गदर्शिका आहे. तुमच्या लॅपटॉपच्या RAM, CPU आणि GPU नुसार योग्य मॉडेल निवडणे महत्त्वाचे आहे.</p></section>
-<a class="ai-back" href="index.html">← BGN मुख्यपृष्ठावर परत जा</a>
+<a class="ai-back" href="index.html">← AI News मुख्यपृष्ठावर परत जा</a>
 </article><aside class="ai-aside"><b>या मार्गदर्शिकेत</b><a href="#start">लॅपटॉप आवश्यकता</a><a href="#python">Python सेटअप</a><a href="#editor">VS Code</a><a href="#ollama">Ollama इन्स्टॉलेशन</a><a href="#models">पहिले AI मॉडेल</a><a href="#python-ollama">Python + Ollama</a><a href="#safety">सुरक्षितता</a><a href="#next">पुढील पायऱ्या</a><hr style="border-color:#344453;margin:15px 0"><b>अधिकृत संसाधने</b><a href="https://www.python.org/" target="_blank" rel="noopener">Python.org ↗</a><a href="https://ollama.com/" target="_blank" rel="noopener">Ollama.com ↗</a><a href="https://code.visualstudio.com/" target="_blank" rel="noopener">VS Code ↗</a></aside></div>
 </main>
-<footer><div class="wrap footer-main"><a class="brand" href="index.html"><b>BGN</b><span>भारत ग्लोबल<small>न्यूज नेटवर्क</small></span></a><p>जिल्हा ते जागतिक बातम्या — मराठीत.</p><a href="#">वर जा ↑</a></div><div class="wrap footer-bottom"><span>© <span id="year">2026</span> BGN — भारत ग्लोबल न्यूज नेटवर्क</span><span>BGN टेक्नॉलॉजी डेस्क • शैक्षणिक मार्गदर्शिका</span></div></footer>
+<footer><div class="wrap footer-main"><a class="brand" href="index.html"><b>AI News</b><span>AI News<small>मराठी न्यूज</small></span></a><p>जिल्हा ते जागतिक बातम्या — मराठीत.</p><a href="#">वर जा ↑</a></div><div class="wrap footer-bottom"><span>© <span id="year">2026</span> AI News — AI News</span><span>AI News टेक्नॉलॉजी डेस्क • शैक्षणिक मार्गदर्शिका</span></div></footer>
 </body></html>
