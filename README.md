@@ -1,6 +1,6 @@
-# BGN — Bharat Global News Network
+# AI News — Marathi News Platform
 
-Responsive Marathi-first static news portal using HTML, CSS and vanilla JavaScript.
+Responsive Marathi-first static news portal branded as AI News using HTML, CSS and vanilla JavaScript.
 
 ## Files
 - index.html — homepage
